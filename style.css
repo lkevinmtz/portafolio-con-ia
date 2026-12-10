@@ -35,7 +35,7 @@
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -46,7 +46,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.7;
     transition: background-color 0.35s ease, color 0.35s ease;
-    overflow-x: hidden;
 }
 
 body.is-loading {
@@ -344,7 +343,7 @@ main {
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 24px;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 section[id] {
@@ -1294,6 +1293,7 @@ footer {
     position: relative;
     overflow: hidden;
     cursor: grab;
+    touch-action: pan-y;
 }
 
 .three-box:active {
@@ -1304,6 +1304,7 @@ footer {
     width: 100% !important;
     height: 100% !important;
     display: block;
+    touch-action: pan-y;
 }
 
 .brand-mark,
