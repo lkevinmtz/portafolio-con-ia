@@ -718,6 +718,13 @@
             lastTime = 0;
             if (!rafId && progress > 0) rafId = requestAnimationFrame(step);
         });
+
+        box.addEventListener('click', (e) => {
+            if (e.target.closest('.three-box')) return;
+            if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 820) {
+                box.classList.toggle('is-expanded');
+            }
+        });
     });
 
     // 12. Terminal interactiva (Ctrl+K o clic en la etiqueta)

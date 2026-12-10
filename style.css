@@ -867,6 +867,10 @@ footer {
     flex-shrink: 0;
 }
 
+.email-card-info {
+    min-width: 0;
+}
+
 .email-card-info h3 {
     margin: 0 0 6px;
     font-size: 1.05rem;
@@ -886,6 +890,8 @@ footer {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
     border-bottom: 1px solid var(--text-primary);
     padding-bottom: 2px;
     transition: opacity 0.2s ease;
@@ -1387,5 +1393,15 @@ footer {
 
     .brand-mark {
         display: none;
+    }
+
+    .email-card {
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .email-link {
+        font-size: 0.84rem;
     }
 }
