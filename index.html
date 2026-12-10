@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Martínez | Portafolio</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="bg-dots" class="bg-dots" aria-hidden="true"></canvas>
+    <video id="chad-bg-video" class="chad-bg-video" src="media/gigachad.mp4" playsinline preload="none" hidden aria-hidden="true"></video>
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+
+    <!-- Pantalla de carga -->
+    <div id="preloader" class="preloader" aria-live="polite">
+        <div class="preloader-content">
+            <i class="fa-solid fa-circle-notch fa-spin preloader-icon" aria-hidden="true"></i>
+            <p class="preloader-text"><span id="preloader-typewriter">Cargando</span><span class="typewriter-cursor">|</span></p>
+        </div>
+    </div>
+
+    <header>
+        <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+        <div class="header-inner">
+            <a href="#" class="brand-mark" aria-label="Inicio">
+                <img src="img/logo.png" alt="Logo" class="brand-logo">
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="#">Sobre mí</a>
+                <a href="#conocimientos">Preparación</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <div class="header-actions">
+                <div class="dots-control">
+                    <div id="dots-dropdown" class="dots-dropdown">
+                        <button id="dots-dropdown-btn" class="dots-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Efecto de puntos del fondo" title="Efecto de puntos del fondo">
+                            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                            <i class="fa-solid fa-chevron-down dots-chevron" aria-hidden="true"></i>
+                        </button>
+                        <ul id="dots-dropdown-menu" class="dots-dropdown-menu" role="listbox" hidden>
+                            <li role="option" data-mode="mono" class="is-selected" title="Blanco / Negro"><span class="swatch swatch-mono"></span></li>
+                            <li role="option" data-mode="rainbow" title="Arcoíris"><span class="swatch swatch-rainbow"></span></li>
+                            <li role="option" data-mode="fixed" data-color="#ef4444" title="Rojo"><span class="swatch" style="background:#ef4444"></span></li>
+                            <li role="option" data-mode="fixed" data-color="#3b82f6" title="Azul"><span class="swatch" style="background:#3b82f6"></span></li>
+                            <li role="option" data-mode="fixed" data-color="#22c55e" title="Verde"><span class="swatch" style="background:#22c55e"></span></li>
+                            <li role="option" data-mode="fixed" data-color="#ec4899" title="Fucsia"><span class="swatch" style="background:#ec4899"></span></li>
+                            <li role="option" data-mode="fixed" data-color="#a855f7" title="Morado"><span class="swatch" style="background:#a855f7"></span></li>
+                            <li role="option" data-mode="custom" title="Personalizado"><span class="swatch swatch-custom"></span></li>
+                        </ul>
+                    </div>
+                    <input id="dots-custom-color" class="dots-color-picker" type="color" value="#38bdf8" aria-label="Color personalizado de puntos" title="Elegir color" hidden>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar modo claro/oscuro" title="Cambiar tema">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="presentacion">
+            <div class="hero-block">
+                <div class="hero-header">
+                    <span class="section-eyebrow"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Sobre mí</span>
+                    <h1>Kevin Alexis Martínez Cruz</h1>
+                    <h3>Pasante en Ingeniería Informática</h3>
+                    <p id="typewriter-trigger" class="typewriter-line" aria-live="polite" title="Abrir terminal (Ctrl + K)">
+                        <span class="typewriter-prefix">&gt;_</span>
+                        <span id="typewriter-text"></span><span class="typewriter-cursor">|</span>
+                    </p>
+                </div>
+
+                <div class="hero-content">
+                    <div class="imgs">
+                        <div id="profile-frame" class="profile-frame" title="Haz clic...">
+                            <img class="pic pic-easter-egg" id="pic1" src="img/mailob.jpeg" alt="Kevin Alexis Martínez Cruz" width="300">
+                            <div id="profile-cover" class="profile-cover">
+                                <img class="pic" src="img/perfil.png" alt="Kevin Alexis Martínez Cruz">
+                                <svg id="crack-overlay" class="crack-overlay" viewBox="0 0 300 300" aria-hidden="true">
+                                    <path class="crack-line" d="M150 150 L128 112 L105 88" />
+                                    <path class="crack-line" d="M150 150 L184 122 L218 96 L242 70" />
+                                    <path class="crack-line" d="M150 150 L165 192 L190 230 L205 268" />
+                                    <path class="crack-line" d="M150 150 L114 176 L82 204 L50 232" />
+                                    <path class="crack-line" d="M128 112 L145 64 L138 22" />
+                                    <path class="crack-line" d="M184 122 L236 140 L282 132" />
+                                    <path class="crack-line" d="M114 176 L62 162 L18 175" />
+                                    <path class="crack-line" d="M165 192 L148 245 L155 290" />
+                                    <path class="crack-line" d="M105 88 L64 62 L28 36 M218 96 L262 108 L292 92" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-bio">
+                        <p>
+                            Estudiante de Ingeniería Informática con conocimientos en desarrollo de software,
+                            bases de datos, redes y administración de servidores. He participado en el desarrollo
+                            de aplicaciones web, implementación de sistemas de gestión y configuración de
+                            infraestructura tecnológica.
+                        </p>
+
+                        <p>
+                            Mi principal interés es la administración de servidores y servicios de red, así como
+                            el desarrollo de soluciones que integren diferentes tecnologías. Busco incorporarme
+                            al ámbito profesional para aplicar y ampliar mis conocimientos.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="scroll-hint" class="scroll-hint" aria-hidden="true">
+                    <span>Desliza para explorar</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="section-divider" aria-hidden="true">
+                <span></span>
+                <i class="fa-solid fa-code"></i>
+                <span></span>
+            </div>
+
+            <div class="scroll-section reveal-left">
+                <div class="section-text formacion-content">
+                    <h2><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Formación</h2>
+                    <div class="formacion-degree">
+                        <i class="fa-solid fa-university" aria-hidden="true"></i>
+                        <div>
+                            <strong>Ingeniería Informática</strong>
+                            <span>Instituto Tecnológico Superior de Rioverde (ITSRV)</span>
+                        </div>
+                    </div>
+                    <ul class="formacion-areas">
+                        <li><i class="fa-brands fa-linux" aria-hidden="true"></i> Administración de sistemas operativos Linux</li>
+                        <li><i class="fa-solid fa-code" aria-hidden="true"></i> Desarrollo de aplicaciones web</li>
+                        <li><i class="fa-solid fa-database" aria-hidden="true"></i> Administración de bases de datos</li>
+                        <li><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Diseño, configuración y administración de redes</li>
+                    </ul>
+                </div>
+                <div class="section-media">
+                    <div id="formacion-frame" class="illustration-media shatter-frame" title="Haz clic...">
+                        <img class="formacion-img" src="img/tecnm-easter-egg.png" alt="TecNM" loading="lazy">
+                        <div class="profile-cover">
+                            <img class="formacion-img" src="img/itsrv.jpg" alt="Instituto Tecnológico Superior de Rioverde" loading="lazy">
+                            <svg class="crack-overlay" viewBox="0 0 300 300" aria-hidden="true">
+                                <path class="crack-line" d="M150 150 L128 112 L105 88" />
+                                <path class="crack-line" d="M150 150 L184 122 L218 96 L242 70" />
+                                <path class="crack-line" d="M150 150 L165 192 L190 230 L205 268" />
+                                <path class="crack-line" d="M150 150 L114 176 L82 204 L50 232" />
+                                <path class="crack-line" d="M128 112 L145 64 L138 22" />
+                                <path class="crack-line" d="M184 122 L236 140 L282 132" />
+                                <path class="crack-line" d="M114 176 L62 162 L18 175" />
+                                <path class="crack-line" d="M165 192 L148 245 L155 290" />
+                                <path class="crack-line" d="M105 88 L64 62 L28 36 M218 96 L262 108 L292 92" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conocimientos">
+            <h1 class="section-title">Conocimientos técnicos</h1>
+
+            <div class="scroll-section reveal-right">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-code" aria-hidden="true"></i> Desarrollo de software</h2>
+                        <p class="project-summary">
+                            Desarrollo de aplicaciones web mediante tecnologías frontend y backend,
+                            integración con APIs y conexión a bases de datos relacionales.
+                        </p>
+                        <div class="project-details">
+                            <ul>
+                                <li>HTML y CSS</li>
+                                <li>JavaScript</li>
+                                <li>Angular</li>
+                                <li>PHP</li>
+                                <li>Python</li>
+                                <li>Desarrollo de APIs mediante Flask</li>
+                                <li>Desarrollo de sistemas CRUD</li>
+                                <li>Diseño de interfaces</li>
+                                <li>Despliegue de aplicaciones web</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="software" aria-label="Modelo 3D: Desarrollo de software"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-section reveal-left">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Diseño y configuración de redes</h2>
+                        <p class="project-summary">
+                            Diseño y configuración de redes informáticas cableadas e inalámbricas,
+                            con experiencia práctica en equipos Cisco y comunicación entre dispositivos.
+                        </p>
+                        <div class="project-details">
+                            <ul>
+                                <li>Diseño de redes LAN</li>
+                                <li>Direccionamiento IPv4 e IPv6</li>
+                                <li>Configuración de routers, switches y puntos de acceso</li>
+                                <li>Subneteo de redes</li>
+                                <li>Configuración de VLAN</li>
+                                <li>Protocolos de enrutamiento: RIPv2, OSPF y EIGRP</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="networks" aria-label="Modelo 3D: Diseño y configuración de redes"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-section reveal-right">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-server" aria-hidden="true"></i> Administración de servidores</h2>
+                        <p class="project-summary">
+                            Instalación y administración de servidores Linux, configuración de servicios
+                            de red, alojamiento de aplicaciones web y administración remota.
+                        </p>
+                        <div class="project-details">
+                            <ul>
+                                <li>Instalación y administración de Debian, Ubuntu Server, Red Hat y Rocky Linux</li>
+                                <li>Instalación y configuración de Apache HTTP Server</li>
+                                <li>Configuración de servidores DNS</li>
+                                <li>Implementación de VPN y NAT</li>
+                                <li>Instalación de servicios de correo electrónico en redes locales</li>
+                                <li>Implementación de túneles de acceso mediante Cloudflare Tunnel</li>
+                                <li>Administración remota mediante SSH</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="servers" aria-label="Modelo 3D: Administración de servidores"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-section reveal-left">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-database" aria-hidden="true"></i> Bases de datos</h2>
+                        <p class="project-summary">
+                            Diseño, implementación y administración de bases de datos relacionales,
+                            integración con aplicaciones y configuración de mecanismos de replicación.
+                        </p>
+                        <div class="project-details">
+                            <ul>
+                                <li>Manejo de MySQL</li>
+                                <li>Creación de tablas y relaciones</li>
+                                <li>Consultas SQL</li>
+                                <li>Procedimientos, disparadores y funciones</li>
+                                <li>Operaciones CRUD</li>
+                                <li>Integración de bases de datos con aplicaciones web</li>
+                                <li>Replicación de bases de datos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="database" aria-label="Modelo 3D: Bases de datos"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <h1 class="section-title">Proyectos</h1>
+
+            <div class="scroll-section reveal-right">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-ticket" aria-hidden="true"></i> Sistema de tickets de soporte técnico</h2>
+                        <p class="project-summary">
+                            Plataforma centralizada para el Centro de Cómputo del ITSRV que sustituye el registro físico de incidencias mediante roles de usuario.
+                        </p>
+                        <div class="project-details">
+                            <p>
+                                Desarrollo de un sistema de gestión de tickets para el área de Centro de Cómputo
+                                del ITSRV, diseñado para sustituir el registro físico de incidencias mediante una
+                                plataforma centralizada.
+                            </p>
+                            <p>
+                                El sistema permite registrar y dar seguimiento a solicitudes mediante tres roles:
+                                Administrador, Trabajador y Solicitante. Cada uno cuenta con funciones específicas
+                                para gestionar, atender y supervisar las incidencias.
+                            </p>
+                            <p>
+                                El proyecto se desarrolló en equipo. Mi principal aportación fue el diseño de la
+                                base de datos, definiendo la estructura y el flujo de información necesarios para
+                                el funcionamiento del sistema. Esta experiencia me permitió trabajar en la
+                                planeación y diseño de sistemas, así como en la gestión de usuarios y roles.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="tickets" aria-label="Modelo 3D: Sistema de tickets"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-section reveal-left">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Base de datos distribuida</h2>
+                        <p class="project-summary">
+                            Sistema de recursos humanos con base de datos distribuida en red local mediante replicación MySQL, servidor web y servicio DNS.
+                        </p>
+                        <div class="project-details">
+                            <p>
+                                Se diseñó e implementó
+                                una base de datos para un sistema de recursos humanos, distribuida entre varios
+                                equipos conectados en una red local mediante replicación de MySQL.
+                            </p>
+                            <p>
+                                El proyecto incluyó la configuración de los servidores, la comunicación entre
+                                nodos y la comprobación de la replicación de datos. También se configuraron un
+                                servidor web y un servicio DNS para facilitar el acceso al sistema.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="distributed-db" aria-label="Modelo 3D: Base de datos distribuida"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-section reveal-right">
+                <div class="project-box">
+                    <div class="section-text">
+                        <h2><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> PokeAPI</h2>
+                        <p class="project-summary">
+                            Pagina orientada a buscar información de pokemones accediendo a una API online.
+                        </p>
+                        <div class="project-details">
+                            <ul>
+                                <li>Desarrollada en Angular</li>
+                                <li>Implementación de busqueda de pokemones mediante APIs</li>
+                                <li>Historial de busqueda</li>
+                                <li>Visualización de estadisticas</li>
+                                <li>Manejo de errores de busqueda</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-media">
+                        <div class="three-box" data-model="pokeapi" aria-label="Modelo 3D: PokeAPI"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="footer-inner">
+            <div class="email-card">
+                <div class="email-card-icon">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="email-card-info">
+                    <h3>Contacto por correo</h3>
+                    <p>¿Tienes un proyecto o propuesta? Escríbeme directamente.</p>
+                    <div class="email-actions">
+                        <a href="mailto:kevinalexismartinez09.dev@gmail.com" class="email-link">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            kevinalexismartinez09.dev@gmail.com
+                        </a>
+                        <button id="copy-email-btn" class="copy-email-btn" type="button" title="Copiar correo" aria-label="Copiar correo">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-links-block">
+                <h3>Redes y medios</h3>
+                <nav aria-label="Medios de contacto">
+                    <a href="https://github.com/lkevinmtz" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.instagram.com/lkevinmtz09" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kevin Alexis Martínez Cruz</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">¡Correo copiado!</div>
+
+    <div id="terminal-modal" class="terminal-modal" role="dialog" aria-modal="true" aria-label="Terminal interactiva" hidden>
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span><i class="fa-solid fa-terminal" aria-hidden="true"></i> kevin@portafolio:~</span>
+                <button id="terminal-close" class="terminal-close" type="button" aria-label="Cerrar terminal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="terminal-output" class="terminal-output"></div>
+            <form id="terminal-form" class="terminal-input-row">
+                <span class="terminal-prompt">&gt;_</span>
+                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe un comando (ej. help)...">
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
